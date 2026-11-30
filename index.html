@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机械制图 · 选择题练习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f2338;
+    --ink-2:#39516a;
+    --muted:#71869a;
+    --line:#dbe4ed;
+    --blue:#1558d6;
+    --blue-dark:#0d3f9e;
+    --teal:#0a9c9c;
+    --green:#0f7a55;
+    --red:#bf3b2f;
+    --amber:#b7791f;
+    --paper:#ffffff;
+    --shadow:0 24px 60px -32px rgba(15,35,56,.42), 0 2px 8px rgba(15,35,56,.04);
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 560px at 12% -8%, #e2edf9 0%, transparent 62%),
+      radial-gradient(900px 520px at 108% 4%, #e3f2ef 0%, transparent 58%),
+      #f2f6fa;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(15,35,56,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,35,56,.045) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    z-index:0;
+  }
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .shell{position:relative;z-index:1;width:min(920px,100%);margin:0 auto;padding:26px 22px 56px}
+  .screen[hidden]{display:none !important}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#123a63,#1558d6);display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(21,88,214,.7)}
+  .brand-text strong{display:block;font-size:15px;letter-spacing:.02em;line-height:1.3}
+  .brand-text span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;font-family:var(--mono);text-transform:uppercase}
+  .top-meta{font-size:11.5px;color:var(--muted);letter-spacing:.08em;font-family:var(--mono);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:6px 4px 28px}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--blue);margin:0 0 14px;text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+  .hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;letter-spacing:-.015em;margin:0 0 16px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--blue);white-space:nowrap}
+  .lead{max-width:640px;margin:0 0 22px;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+  .stats{display:flex;flex-wrap:wrap;gap:9px}
+  .stat{display:flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:11px;border:1px solid rgba(15,35,56,.09);background:rgba(255,255,255,.72);backdrop-filter:blur(6px)}
+  .stat b{font-family:var(--mono);font-size:17px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:11.5px;color:var(--muted)}
+
+  /* ---------- panels ---------- */
+  .panel{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin-bottom:16px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-head h2{font-size:13px;letter-spacing:.08em;color:var(--ink-2);margin:0;font-weight:700}
+  .panel-head .meta{font-size:11.5px;color:var(--muted)}
+  .mini-actions{display:flex;gap:4px}
+  .minibtn{background:none;border:0;color:var(--muted);font-size:12px;padding:4px 9px;border-radius:7px;cursor:pointer;transition:.15s}
+  .minibtn:hover{color:var(--blue);background:#eef4ff}
+
+  /* ---------- modes ---------- */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+  .mode-card{position:relative;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fbfdff;cursor:pointer;transition:border-color .18s, background .18s, box-shadow .18s;font-family:inherit;color:inherit}
+  .mode-card:hover{border-color:#b9cde4}
+  .mode-card.is-active{border-color:var(--blue);background:linear-gradient(180deg,#f8fbff,#eef4ff);box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .mode-card::after{content:"";position:absolute;top:17px;right:17px;width:15px;height:15px;border-radius:50%;border:1.5px solid #c6d4e3;background:#fff;transition:.18s}
+  .mode-card.is-active::after{border-color:var(--blue);background:radial-gradient(circle,#1558d6 0 4.5px,#fff 4.8px)}
+  .mode-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:5px}
+  .mode-desc{display:block;font-size:12.5px;color:var(--muted);padding-right:14px}
+  .pill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:2px 7px;border-radius:999px;background:#e5eeff;color:var(--blue);text-transform:uppercase}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink-2);cursor:pointer;transition:border-color .15s, background .15s, color .15s;font-family:inherit}
+  .chip:hover{border-color:#b9cde4}
+  .chip::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:1.5px solid #c6d4e3;background:#fff;display:grid;place-items:center;font-size:10px;line-height:1;color:#fff;transition:.15s}
+  .chip[aria-pressed="true"]{border-color:rgba(21,88,214,.45);background:#f4f8ff;color:var(--blue)}
+  .chip[aria-pressed="true"]::before{content:"✓";background:var(--blue);border-color:var(--blue)}
+  .chip .num{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .chip .count{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:6px;background:#eef3f8;color:var(--muted)}
+  .chip[aria-pressed="true"] .count{background:#e2ecff;color:var(--blue)}
+
+  /* ---------- start bar ---------- */
+  .startbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch .track{position:relative;width:38px;height:22px;border-radius:999px;background:#d7e1ec;transition:.2s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:.2s}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .start-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .start-meta{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .best{margin:14px 0 0;font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .kbd-hint{text-align:center;font-size:11.5px;color:#93a6b8;margin:22px 0 0;font-family:var(--mono);letter-spacing:.03em}
+  .foot{text-align:center;font-size:11px;color:#a3b3c2;margin:10px 0 0}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;border-radius:12px;border:1px solid transparent;padding:12px 20px;cursor:pointer;transition:transform .15s, box-shadow .15s, border-color .15s, background .15s;white-space:nowrap}
+  .btn-primary{background:linear-gradient(135deg,#1558d6,#0b48b3);color:#fff;box-shadow:0 10px 24px -12px rgba(21,88,214,.8)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(21,88,214,.85)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{border-color:#b9cde4;background:#f8fbff}
+  .linkbtn{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;padding:6px 9px;border-radius:8px;transition:.15s}
+  .linkbtn:hover{color:var(--ink);background:rgba(15,35,56,.05)}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .quiz-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mode-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:4px 9px;border-radius:7px;background:#0f2a43;color:#fff}
+  .counter{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .counter b{font-size:16px;color:var(--ink)}
+  .live{font-family:var(--mono);font-size:11.5px;display:inline-flex;gap:8px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid var(--line)}
+  .live .ok{color:var(--green)}
+  .live .no{color:var(--red)}
+  .quiz-tools{display:flex;align-items:center;gap:5px}
+  .timer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:5px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;letter-spacing:.06em}
+  .progress{height:6px;border-radius:999px;background:#e4ecf4;overflow:hidden;margin-bottom:18px}
+  #progressFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1558d6,#0a9c9c);transition:width .3s ease}
+  .qcard{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.6vw,34px)}
+  .qcard.enter{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-tags{display:flex;align-items:center;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:#0f2a43;color:#fff;white-space:nowrap}
+  .ch-tag{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qtext{font-size:clamp(17px,2.2vw,20px);line-height:1.7;font-weight:650;margin:0 0 20px;letter-spacing:.005em}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);padding:13px 16px;border-radius:13px;border:1.5px solid #e0e8f0;background:#fdfeff;cursor:pointer;transition:border-color .15s, background .15s, transform .15s, box-shadow .15s}
+  .option:hover:not(:disabled){border-color:#a9c1dd;background:#f7faff;transform:translateX(2px)}
+  .option:disabled{cursor:default}
+  .option .badge{flex:none;width:28px;height:28px;border-radius:8px;background:#eef3f8;color:#51677d;font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center;transition:.15s}
+  .option .opt-text{flex:1;padding-top:2px}
+  .option .mark{flex:none;font-size:14px;font-weight:700;padding-top:3px;opacity:0;transition:opacity .15s}
+  .option.selected{border-color:var(--blue);background:#f5f9ff;box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .option.selected .badge{background:var(--blue);color:#fff}
+  .option.correct{border-color:#1a9a6c;background:#f3fbf7}
+  .option.correct .badge{background:#1a9a6c;color:#fff}
+  .option.correct .mark{opacity:1;color:#1a9a6c}
+  .option.wrong{border-color:#d2564a;background:#fdf5f4}
+  .option.wrong .badge{background:#d2564a;color:#fff}
+  .option.wrong .mark{opacity:1;color:#d2564a}
+  .option.dim{opacity:.48}
+  .feedback{margin-top:18px;border-radius:14px;padding:15px 18px;border:1px solid;animation:rise .22s ease both}
+  .feedback.good{background:#f2fbf7;border-color:#c7e8d9}
+  .feedback.bad{background:#fdf5f4;border-color:#f0cfcb}
+  .feedback-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:6px;flex-wrap:wrap}
+  .feedback.good .feedback-title{color:var(--green)}
+  .feedback.bad .feedback-title{color:#a9342a}
+  .feedback-title .ref{font-weight:400;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .feedback p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+  .feedback .ans{font-weight:700;color:var(--ink)}
+  .qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+  .navhint{flex:1;text-align:center;font-size:11px;color:#93a6b8;font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- result ---------- */
+  #result .panel:first-of-type{margin-top:0}
+  .result-hero{display:flex;align-items:center;gap:clamp(22px,5vw,42px);background:#fff;border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,4vw,34px);margin-bottom:16px;flex-wrap:wrap}
+  .ring{--pct:0;--ring:#1558d6;position:relative;flex:none;width:clamp(140px,24vw,176px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ring) calc(var(--pct) * 1%), #e8eff6 0);display:grid;place-items:center}
+  .ring-inner{position:absolute;inset:11px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 1px #eef3f8}
+  .ring-inner strong{display:block;font-family:var(--mono);font-size:clamp(34px,6vw,44px);line-height:1;letter-spacing:-.04em}
+  .ring-inner span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.18em;margin-top:5px;font-family:var(--mono)}
+  .score-copy{flex:1;min-width:240px}
+  .score-copy h1{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+  .score-copy .lead{margin:0 0 16px;font-size:13.5px;line-height:1.7}
+  .score-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sc{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--muted);padding:6px 11px;border-radius:9px;background:#f5f8fb;border:1px solid #e9eff5}
+  .sc b{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .sc.ok b{color:var(--green)}
+  .sc.no b{color:var(--red)}
+  .sc.blank b{color:var(--amber)}
+  .muted-small{font-size:11.5px;color:var(--muted)}
+  .breakdown{display:flex;flex-direction:column;gap:11px}
+  .brow{display:grid;grid-template-columns:minmax(120px,170px) 1fr 58px;gap:12px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .bname{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdot{flex:none;width:7px;height:7px;border-radius:50%;background:#b8c8d8}
+  .bdot.high{background:#1a9a6c}
+  .bdot.mid{background:#1558d6}
+  .bdot.low{background:#d2564a}
+  .btrack{height:8px;border-radius:999px;background:#eaf1f7;overflow:hidden}
+  .bfill{display:block;height:100%;border-radius:999px;background:#1558d6;transition:width .5s ease}
+  .bfill.high{background:linear-gradient(90deg,#0f7a55,#1a9a6c)}
+  .bfill.mid{background:linear-gradient(90deg,#1558d6,#0a9c9c)}
+  .bfill.low{background:linear-gradient(90deg,#b5372b,#d2564a)}
+  .bnum{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+  .review{display:flex;flex-direction:column;gap:12px}
+  .rcard{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:#fdfeff}
+  .rcard-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:6px;font-weight:700}
+  .tag-wrong{background:#fdeceb;color:#a9342a}
+  .tag-blank{background:#fdf6e7;color:#96620f}
+  .rcard .q{font-size:14px;font-weight:650;line-height:1.65;margin:0 0 12px}
+  .answer-row{display:flex;flex-direction:column;gap:5px;font-size:12.5px;margin-bottom:10px}
+  .answer-row .line{display:flex;gap:9px;align-items:baseline}
+  .answer-row .lbl{flex:none;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;width:52px}
+  .answer-row .bad-ans{color:#a9342a}
+  .answer-row .good-ans{color:var(--green);font-weight:600}
+  .answer-row .none{color:var(--muted)}
+  .rcard .exp{font-size:12.5px;line-height:1.75;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+  .perfect{padding:26px;text-align:center;border-radius:14px;background:#f2fbf7;border:1px solid #c7e8d9}
+  .perfect strong{display:block;font-size:16px;color:var(--green);margin-bottom:4px}
+  .perfect span{font-size:12.5px;color:var(--ink-2)}
+  .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .result-actions .btn-primary{flex:1;min-width:180px}
+  .result-note{font-size:11px;color:#93a6b8;margin:12px 2px 0;font-family:var(--mono)}
+
+  @media (max-width:700px){
+    .shell{padding:20px 14px 44px}
+    .modes{grid-template-columns:1fr}
+    .panel{padding:20px;border-radius:18px}
+    .qcard{padding:20px 18px;border-radius:18px}
+    .option{font-size:14px;padding:12px 13px}
+    .top-meta{display:none}
+    .brow{grid-template-columns:minmax(96px,120px) 1fr 52px;font-size:11.5px}
+    .qnav .btn{padding:11px 15px;font-size:13px}
+    .navhint{display:none}
+    .result-hero{padding:22px;justify-content:center;text-align:center}
+    .score-copy{min-width:0}
+    .score-chips{justify-content:center}
+    .result-actions .btn{flex:1;min-width:130px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="9.5" stroke="#fff" stroke-width="2"/>
+          <path d="M20 6.5v27M6.5 20h27" stroke="#fff" stroke-width="1" opacity=".45"/>
+          <circle cx="20" cy="20" r="2.2" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>机械制图 · 选择题练习</strong>
+        <span>Mechanical Drawing Quiz</span>
+      </div>
+    </div>
+    <div class="top-meta" id="topMeta">讲义 41 节 · 题库 72 题</div>
+  </header>
+
+  <!-- ================= 开始页 ================= -->
+  <section class="screen" id="screen-start">
+    <div class="hero">
+      <p class="eyebrow">机械制图 · 讲义配套练习</p>
+      <h1>把讲义 41 节，<br>练成 <em>72 道选择题</em></h1>
+      <p class="lead">依据《机械制图 课堂讲义（精简版）》整理，覆盖制图标准、尺寸标注、几何作图、投影与三视图、截交与相贯、剖视与断面、电气控制图。选完即看解析，错题自动汇总。</p>
+      <div class="stats">
+        <span class="stat"><b id="statQ">72</b><span>道题</span></span>
+        <span class="stat"><b>7</b><span>个板块</span></span>
+        <span class="stat"><b>41</b><span>节讲义</span></span>
+        <span class="stat"><b>即时</b><span>判分与解析</span></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>作答模式</h2>
+        <span class="meta">练习即时判分 · 考试统一交卷</span>
+      </div>
+      <div class="modes" id="modes">
+        <button type="button" class="mode-card is-active" data-mode="practice">
+          <span class="mode-name">练习模式 <span class="pill">推荐</span></span>
+          <span class="mode-desc">选完立即判分，逐题查看解析</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <span class="mode-name">考试模式</span>
+          <span class="mode-desc">全部答完后统一评分，再看解析</span>
+        </button>
+      </div>
+
+      <div class="panel-head">
+        <h2>选择板块</h2>
+        <div class="mini-actions">
+          <button type="button" class="minibtn" id="selectAll">全选</button>
+          <button type="button" class="minibtn" id="clearAll">清空</button>
+        </div>
+      </div>
+      <div class="chips" id="chapterChips"></div>
+
+      <div class="startbar">
+        <label class="switch">
+          <input type="checkbox" id="shuffleToggle" checked>
+          <span class="track" aria-hidden="true"></span>
+          乱序出题
+        </label>
+        <div class="start-right">
+          <span class="start-meta" id="startMeta"></span>
+          <button type="button" class="btn btn-primary" id="startBtn">开始答题</button>
+        </div>
+      </div>
+      <p class="best" id="bestLine" hidden></p>
+    </div>
+
+    <p class="kbd-hint">键盘操作：1–4 或 A–D 选择 · ← → 切换题目 · Enter 下一题</p>
+    <p class="foot">内容依据讲义整理，仅供课堂复习使用</p>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="quiz-top">
+      <div class="quiz-left">
+        <span class="mode-badge" id="modeBadge">练习模式</span>
+        <span class="counter" id="counter"></span>
+        <span class="live" id="liveScore" hidden></span>
+      </div>
+      <div class="quiz-tools">
+        <span class="timer" id="timer">00:00</span>
+        <button type="button" class="linkbtn" id="submitBtn" hidden>交卷</button>
+        <button type="button" class="linkbtn" id="quitBtn">退出</button>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="答题进度"><div id="progressFill"></div></div>
+    <article class="qcard" id="qcard"></article>
+    <div class="qnav">
+      <button type="button" class="btn btn-ghost" id="prevBtn">上一题</button>
+      <span class="navhint" id="navHint"></span>
+      <button type="button" class="btn btn-primary" id="nextBtn">下一题</button>
+    </div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section class="screen" id="screen-result" hidden>
+    <div id="result"></div>
+  </section>
+
+</div>
+
+<script>
+/* ======================= 题库 ======================= */
+const CHAPTERS = [
+  { n:1, name:'制图标准与幅面', secs:'§01–§02' },
+  { n:2, name:'比例与尺寸标注', secs:'§03–§07' },
+  { n:3, name:'几何作图',       secs:'§08–§15' },
+  { n:4, name:'投影与三视图',   secs:'§16–§21' },
+  { n:5, name:'截交与相贯',     secs:'§22–§27' },
+  { n:6, name:'剖视图与断面图', secs:'§28–§35' },
+  { n:7, name:'电气控制图',     secs:'§36–§41' }
+];
+
+const QUESTIONS = [
+  /* ---------- 01 制图标准与幅面 ---------- */
+  { c:1, sec:'§01', q:'标准编号“GB/T 14689—2008”中的“T”表示什么？',
+    o:['强制性标准','推荐性标准','通用标准','特殊行业标准'], a:1,
+    e:'GB＝国家标准（G 国、B 标），/T 的 T＝推，表示推荐性标准；不带 /T 的是强制性标准。' },
+  { c:1, sec:'§01', q:'编号“GB/T 14689—2008”中，“2008”表示（ ）',
+    o:['标准顺序号','标准批准发布的年号','图纸幅面代号','标准的页数'], a:1,
+    e:'14689 是这项标准的顺序号，2008 是它批准发布的年号；编号后面才是标准名称。' },
+  { c:1, sec:'§02', q:'A2 幅面的尺寸是（ ）',
+    o:['841×1189','594×841','420×594','297×420'], a:2,
+    e:'A0 841×1189 → A1 594×841 → A2 420×594 → A3 297×420 → A4 210×297，每对折一次升一号。' },
+  { c:1, sec:'§02', q:'幅面代号 A1、A2、A3……的含义是（ ）',
+    o:['图纸面积的等级','对 A0 长边对折的次数','图纸短边的长度','图框的编号'], a:1,
+    e:'幅面代号就是“对 A0 长边对折的次数”：对折 1 次得 A1，2 次得 A2，依此类推。' },
+  { c:1, sec:'§02', q:'有装订边时，装订边宽度 a 的尺寸是（ ）',
+    o:['10 mm','20 mm','25 mm','5 mm'], a:2,
+    e:'a＝25 mm（装订边）；e 为留边尺寸 20 或 10；c 为无装订边时的边距 10 或 5。' },
+  { c:1, sec:'§02', q:'关于图样上的尺寸单位，说法正确的是（ ）',
+    o:['以厘米为单位，图上须注明 cm','以毫米为单位，图上不写单位符号','以米为单位，须写 m','单位随绘图比例变化'], a:1,
+    e:'所有尺寸单位都是毫米，图上不写单位符号；比例改变的是图形大小，不是单位。' },
+
+  /* ---------- 02 比例与尺寸标注 ---------- */
+  { c:2, sec:'§03', q:'下列比例中，属于放大比例的是（ ）',
+    o:['1:1','1:2','5:1','1:5'], a:2,
+    e:'比例写成“图形 : 实物”，分子是图形。5:1 表示图上 5 mm 代表实物 1 mm，是放大。' },
+  { c:2, sec:'§03', q:'比例 1:2 表示（ ）',
+    o:['图形是实物的 2 倍，放大','图上 1 mm 代表实物 2 mm，缩小','图上 2 mm 代表实物 1 mm，放大','原值比例'], a:1,
+    e:'分子是图形、分母是实物：图上 1 mm 代表实物 2 mm，图形比实物小，是缩小比例。' },
+  { c:2, sec:'§04', q:'图样上标注的尺寸数字（ ）',
+    o:['随绘图比例放大或缩小','永远是实物的真实大小','必须用比例尺换算后才是真实大小','只在 1:1 时才是真实大小'], a:1,
+    e:'尺寸数值与比例无关，永远是实物的真实大小；图按 2:1 画，标注的仍是实物尺寸。' },
+  { c:2, sec:'§04', q:'某图按 2:1 绘制，在图上量得长度 20 mm，实物实际尺寸是（ ）',
+    o:['40 mm','20 mm','10 mm','5 mm'], a:2,
+    e:'2:1 是放大：图上 20 mm ÷ 2＝实物 10 mm。若图上已标注数字，则直接以数字为准，不必再量。' },
+  { c:2, sec:'§05', q:'国家标准规定的图线线宽分为（ ）',
+    o:['粗、中、细三档','粗线 d 和细线 d/2 两档','固定 0.5 mm 一档','按比例自动变化'], a:1,
+    e:'九种线型，线宽只有两档：粗线 d、细线 d/2；d 常用 0.5 或 0.7 mm。' },
+  { c:2, sec:'§05', q:'物体的可见轮廓（包括相贯线、相切线）应画成（ ）',
+    o:['粗实线','细实线','细虚线','细点画线'], a:0,
+    e:'只要物体边缘在投影方向上看得到，不论本体轮廓、相贯线还是相切线，都用粗实线。' },
+  { c:2, sec:'§05', q:'细点画线主要用于（ ）',
+    o:['可见轮廓线','不可见轮廓线','中心线、对称线、轴线','尺寸线、剖面线'], a:2,
+    e:'细点画线画中心线、对称线、轴线；细实线画尺寸线、尺寸界线、剖面线等辅助线。' },
+  { c:2, sec:'§05', q:'孔在投影图上被挡住的那条边，应画成（ ）',
+    o:['粗实线','细虚线','细点画线','波浪线'], a:1,
+    e:'判断标准是这个边在投影方向上有没有被挡住：看不见的轮廓用细虚线。' },
+  { c:2, sec:'§06', q:'关于尺寸标注的基本规则，正确的是（ ）',
+    o:['同一尺寸可在几个视图上重复标注','每一尺寸只注一次，不重复','尺寸数字可用文字详细说明代替符号','标注数值允许与实物有少量出入'], a:1,
+    e:'三条铁律：以所注数值为准、每一尺寸只注一次、尽量用符号或缩写词而不是文字说明。' },
+  { c:2, sec:'§06', q:'半圆或圆弧的半径应标注（ ）',
+    o:['φ','R','Sφ','□'], a:1,
+    e:'整圆标 φ（直径），半圆和圆弧标 R（半径），两者不能混用；Sφ、SR 用于球面。' },
+  { c:2, sec:'§06', q:'符号“EQS”表示（ ）',
+    o:['倒角','板厚','均布','正方形'], a:2,
+    e:'EQS＝均布；C＝倒角；t＝板厚；□＝正方形；Sφ＝球直径。' },
+  { c:2, sec:'§07', q:'一个完整的尺寸由三要素组成，它们是（ ）',
+    o:['尺寸数字、尺寸线、尺寸界线','尺寸线、箭头、剖面线','尺寸界线、中心线、数字','数字、箭头、标题栏'], a:0,
+    e:'尺寸界线从轮廓引出，尺寸线两端画箭头，数字写在尺寸线上方。' },
+  { c:2, sec:'§07', q:'机械图样中尺寸线终端箭头的长度应（ ）',
+    o:['不小于 6d','不大于 6d','等于 d/2','任意长短'], a:0,
+    e:'箭头长度不小于 6d；箭头要正好顶到尺寸界线，不能超出，也不能画成细长条。' },
+  { c:2, sec:'§07', q:'竖直方向的尺寸数字，字头应（ ）',
+    o:['朝上','朝下','朝左','朝右'], a:2,
+    e:'水平尺寸字头朝上，竖直尺寸字头朝左，倾斜尺寸按倾斜方向写，保证从图纸下方或右方看时能正着读。' },
+
+  /* ---------- 03 几何作图 ---------- */
+  { c:3, sec:'§08', q:'两圆外切时，两圆心之间的距离等于（ ）',
+    o:['两半径之差','两半径之和','连接弧半径','两直径之和'], a:1,
+    e:'外切圆心距＝R₁+R；内切圆心距＝|R₁−R|。这是求连接弧圆心的依据。' },
+  { c:3, sec:'§08', q:'用圆弧连接两圆（或直线与圆弧），若题目没有给出连接弧的半径，说明（ ）',
+    o:['可以用任意半径代替','题目条件不完整，无法作图','改用直线连接','加大圆弧直径即可'], a:1,
+    e:'连接弧半径（或直径）是必要条件，没给就不能确定圆心轨迹，这是判断题目条件是否完整的信号。' },
+  { c:3, sec:'§09', q:'用圆弧连接两条已知直线，第一步是（ ）',
+    o:['直接画出圆弧','作两条已知直线的平行线求圆心','先连接两直线的端点','先量出切点'], a:1,
+    e:'分别作两条直线的平行线，距离都等于 R，交点就是连接弧圆心 O——“平行线定圆心”。' },
+  { c:3, sec:'§09', q:'圆弧连接中，切点是怎样得到的？',
+    o:['圆心与直线端点的连线交点','从圆心向已知直线作垂线，垂足即切点','两直线延长线的交点','随意选取'], a:1,
+    e:'圆心定好后，从 O 向两条已知直线作垂线，垂足 M、N 就是切点——“垂线定切点”，最后在切点之间画弧。' },
+  { c:3, sec:'§10', q:'过圆外一点 A 作已知圆的切线，辅助圆圆心 O₁ 是（ ）',
+    o:['已知圆圆心','线段 OA 的中点','A 点本身','已知圆与 OA 的交点'], a:1,
+    e:'先连 OA 并取中点 O₁，再以 O₁ 为圆心、O₁O 为半径画圆，该圆经过 A 并与已知圆相交。' },
+  { c:3, sec:'§11', q:'过圆外一点向已知圆作切线，可以作出（ ）',
+    o:['1 条','2 条','3 条','4 条'], a:1,
+    e:'圆外一点向圆作切线有左右各一条，共 2 条；只画一条说明漏解。' },
+  { c:3, sec:'§10', q:'过圆外一点作圆的切线，其作图原理是（ ）',
+    o:['直径所对的圆周角是直角','三角形内角和为 180°','两圆相切圆心距等于半径和','切线与半径成 60°'], a:0,
+    e:'以 OA 为直径作圆，圆上任一点 C 处 ∠OCA＝90°，即 AC⊥OC，符合切线的定义。' },
+  { c:3, sec:'§12', q:'求两圆的同侧公切线时，辅助圆的半径取（ ）',
+    o:['R₁+R₂','R₂−R₁','R₁','R₂'], a:1,
+    e:'同侧公切线用半径差 R₂−R₁ 作辅助圆；异侧公切线用半径和 R₁+R₂。“同侧”不能画成“异侧”。' },
+  { c:3, sec:'§13', q:'画尺寸基准线（中心线、对称线）时，应使用（ ）',
+    o:['粗实线','细实线','细点画线','细虚线'], a:2,
+    e:'尺寸基准通常选中心线、对称线或主要轮廓线，基准线用细点画线绘制。' },
+  { c:3, sec:'§13', q:'尺寸 φ16 属于（ ）',
+    o:['定位尺寸','定形尺寸','总体尺寸','参考尺寸'], a:1,
+    e:'φ16、R17、R20、60° 等确定各部分形状大小的是定形尺寸；确定相对位置的是定位尺寸。' },
+  { c:3, sec:'§14', q:'画平面图形底稿时，正确的顺序是（ ）',
+    o:['已知弧→中间弧→连接弧→基准线','基准线→已知弧→中间弧→连接弧','连接弧→中间弧→已知弧→基准线','先画全部圆弧，再画基准线'], a:1,
+    e:'底稿先画基准线（横、竖、中心线），再已知弧、中间弧，最后连接弧；先画能画的，再画要推的。' },
+  { c:3, sec:'§14', q:'加深描粗的正确顺序原则是（ ）',
+    o:['先细后粗、先直后曲','先粗后细、先曲后直、先水平后垂直和倾斜','先倾斜后水平、先虚线后实线','从上到下、从左到右随意描'], a:1,
+    e:'先粗后细、先曲后直、先水平后垂直和倾斜，既能避免手蹭脏已描好的线，也是评分点。' },
+  { c:3, sec:'§15', q:'中间弧、连接弧分别缺少几个定位尺寸？',
+    o:['1 个、2 个','2 个、1 个','0 个、1 个','1 个、1 个'], a:0,
+    e:'已知弧尺寸齐全；中间弧只缺 1 个定位尺寸；连接弧缺 2 个定位尺寸，需靠相切关系反推圆心。' },
+
+  /* ---------- 04 投影与三视图 ---------- */
+  { c:4, sec:'§16', q:'一张完整图样的五个基本要素是（ ）',
+    o:['图纸、图形、图框、标题栏、说明','图纸、比例、线型、尺寸、符号','主视图、俯视图、左视图、轴测图、剖视图','图框、标题栏、明细表、技术要求、会签栏'], a:0,
+    e:'五个基本要素：图纸、图形、图框、标题栏、说明，有时还加对称符号。' },
+  { c:4, sec:'§16', q:'被称为图样“身份证”的是（ ）',
+    o:['图框','标题栏','说明','比例尺'], a:1,
+    e:'标题栏写明零件名称、材料、比例、图号、设计者等信息，是图样的“身份证”。' },
+  { c:4, sec:'§17', q:'工程图样一律采用直角投影，原因是（ ）',
+    o:['画图速度快','不产生变形，能真实反映物体尺寸','图形美观','便于上色'], a:1,
+    e:'只有直角投影（正投影）不产生变形，能真实反映物体尺寸；轴测图只是辅助说明。' },
+  { c:4, sec:'§17', q:'投射线从一点发出的投影法，得到的是（ ）',
+    o:['正投影','斜轴测图','透视图（近大远小）','展开图'], a:2,
+    e:'中心投影法的投射线从一点发出，有近大远小的效果，得到透视图；平行投影法才分斜角投影和直角投影。' },
+  { c:4, sec:'§17', q:'关于轴测图，说法正确的是（ ）',
+    o:['可以直接在图上量取尺寸','只是辅助说明的立体图，不能量尺寸','是工程图样的主要表达方法','与三视图完全等价'], a:1,
+    e:'轴测图只用于辅助说明立体形状，存在变形，不能用来量尺寸。' },
+  { c:4, sec:'§18', q:'垂直于投影面的平面，其正投影（ ）',
+    o:['反映实形','积聚成一条直线','形状类似但缩小','仍是一个面'], a:1,
+    e:'这是积聚性：垂直于投影面的平面积聚成一条线，垂直于投影面的直线积聚成一个点。' },
+  { c:4, sec:'§18', q:'“类似不等于相似”——倾斜要素的投影形状类似但尺寸缩小，体现的是（ ）',
+    o:['实形性','积聚性','类似性','从属性'], a:2,
+    e:'类似性：倾斜于投影面的要素，投影形状类似但尺寸缩小；相似有固定比例，类似没有。' },
+  { c:4, sec:'§19', q:'三视图展开时，H 面和 W 面的翻转方式是（ ）',
+    o:['H 面向右翻 90°，W 面向下翻 90°','H 面向左翻 90°，W 面向上翻 90°','两面都向右翻 90°','两面都不动'], a:0,
+    e:'V 面不动，H 面向右翻 90°，W 面向下翻 90°，三个视图摊平在一张纸上。' },
+  { c:4, sec:'§19', q:'“宽相等”指的是哪两个视图的宽相等？',
+    o:['主视图与俯视图','主视图与左视图','俯视图与左视图','三个视图都相等'], a:2,
+    e:'长对正（主、俯）、高平齐（主、左）、宽相等（俯、左）。' },
+  { c:4, sec:'§19', q:'作图时 45° 辅助线的作用是（ ）',
+    o:['画剖面线','把宽从俯视图传递到左视图','确定主视图高度','标注尺寸'], a:1,
+    e:'用 45° 辅助线把俯视图的宽传递到左视图，是保证“宽相等”最可靠的做法。' },
+  { c:4, sec:'§20', q:'铅垂面的水平投影具有什么特点？',
+    o:['反映实形','积聚成一条直线','积聚成一个点','仍是类似形'], a:1,
+    e:'铅垂面垂直于水平投影面，水平投影积聚成一条直线；求交点时可直接在积聚线上量取。' },
+  { c:4, sec:'§21', q:'四棱锥被斜切一刀，截交线是四边形，其四个特殊点是（ ）',
+    o:['截平面与四条棱边的交点','四条底边的中点','四个侧面的重心','棱锥顶点与三个底角'], a:0,
+    e:'截平面与四条棱边各有一个交点，共四个，先在主视图上标出，再用长对正、宽相等定位置。' },
+
+  /* ---------- 05 截交与相贯 ---------- */
+  { c:5, sec:'§22', q:'圆柱被平行于轴线的平面截切，截交线是（ ）',
+    o:['圆','椭圆','两条平行直线','抛物线'], a:2,
+    e:'垂直轴线→圆；倾斜于轴线→椭圆；平行于轴线→两条平行直线。' },
+  { c:5, sec:'§22', q:'圆柱被斜切后，左视图的外形和内部虚线分别是（ ）',
+    o:['外形是椭圆，内部无虚线','外形仍是标准圆，内部多出两条虚线','外形是矩形，内部一条虚线','外形和主视图完全相同'], a:1,
+    e:'从左往右看，外形仍被圆柱本身挡住，是标准圆；内部多出两条虚线，位置靠宽相等确定。' },
+  { c:5, sec:'§24', q:'求截交线的第一步是（ ）',
+    o:['直接光滑连接','找特殊点（转向轮廓线上的点、极限位置点）','先画中间点','先判别可见性'], a:1,
+    e:'先找特殊点——转向轮廓线上的点、最高最低最左最右等极限位置点，它们决定曲线走向。' },
+  { c:5, sec:'§24', q:'特殊点之间为什么要补充中间点？',
+    o:['为了多画几条线','保证曲线弯曲处光滑，不画成折线','便于标注尺寸','为了图形对称'], a:1,
+    e:'特殊点之间曲线可能弯曲，补几个中间点再光滑连接，避免把曲线画成折线。' },
+  { c:5, sec:'§25', q:'两个直径相同的圆柱孔正交，相贯线在视图上表现为（ ）',
+    o:['圆','椭圆曲线','直线','双曲线'], a:2,
+    e:'直径相等时，相贯线是两条平面曲线（椭圆），在视图上表现为直线，直接画成直线即可。' },
+  { c:5, sec:'§26', q:'两圆柱相贯时，相贯线的弯曲方向是（ ）',
+    o:['向小圆柱一侧弯曲','向大圆柱一侧弯曲','不弯曲','随机变化'], a:1,
+    e:'“小圆让大圆”：交线总是向大圆柱一侧弯曲；直径差越大弯曲越明显。' },
+  { c:5, sec:'§27', q:'求内、外表面都有的形体相贯线时，正确做法是（ ）',
+    o:['内外表面合并成一条相贯线','外表面与外表面、内表面与内表面分别求','只求外表面','只求内表面'], a:1,
+    e:'外表面与外表面相贯、内表面与内表面相贯，分别求各自相贯线，不能混在一起画。' },
+
+  /* ---------- 06 剖视图与断面图 ---------- */
+  { c:6, sec:'§29', q:'剖视图定义中的关键词是（ ）',
+    o:['真实','假想','对称','比例'], a:1,
+    e:'“假想”用剖切面把零件剖开，不是真把零件切开，所以其他视图仍按完整形体画。' },
+  { c:6, sec:'§29', q:'剖切后，原来表达内部结构的虚线应（ ）',
+    o:['继续保留','不再画出，只画切口轮廓和切口后面的可见轮廓','改成细实线','改成点画线'], a:1,
+    e:'内部结构已变成可见轮廓，原来的虚线不再画，只画切口轮廓和切口后面的可见轮廓。' },
+  { c:6, sec:'§30', q:'全剖视图适用于（ ）',
+    o:['外形复杂、内形简单的零件','外形比较简单、内形比较复杂且不对称的零件','内外形都复杂且对称的零件','所有零件'], a:1,
+    e:'外形简单剖掉不心疼，内形复杂正需要剖开看；空心回转体外形简单，即使对称也可直接全剖。' },
+  { c:6, sec:'§31', q:'半剖视图适用于（ ）',
+    o:['内、外形都需要表达且形状基本对称的零件','完全不对称的零件','只有内形的零件','只有外形的零件'], a:0,
+    e:'形状基本对称时，剖一半即可表达内形，另一半保留外形，省一半工作量。' },
+  { c:6, sec:'§31', q:'半剖视图的分界线必须是（ ）',
+    o:['任意一条细实线','对称中心线','波浪线','轮廓线'], a:1,
+    e:'半剖以对称中心线为界，一半画视图、一半画剖视；分界线不能随便选。' },
+  { c:6, sec:'§32', q:'半剖视图中，已在剖视一半表达清楚的内形，在视图一半应（ ）',
+    o:['再画一遍虚线','不再画虚线','改画粗实线','画双折线'], a:1,
+    e:'重复表达会图面混乱，这是半剖最容易被扣分的地方。' },
+  { c:6, sec:'§33', q:'局部剖视图的分界用（ ）',
+    o:['粗实线或细虚线','波浪线（徒手细实线）或双折线','细点画线','45° 辅助线'], a:1,
+    e:'波浪线代表断裂边界，不能与图样上其他图线重合，也不能画在孔、槽的轴线上。' },
+  { c:6, sec:'§34', q:'移出断面图的轮廓线用（ ）',
+    o:['细实线','粗实线','细虚线','波浪线'], a:1,
+    e:'移出断面画在视图之外，轮廓线用粗实线；重合断面画在视图之内，用细实线。' },
+  { c:6, sec:'§35', q:'重合断面图的视图轮廓线应（ ）',
+    o:['断开，让位给断面轮廓','保持连续，不能断开','改成虚线','省略不画'], a:1,
+    e:'重合断面画在视图内，断面轮廓与视图轮廓重合处，视图原来的轮廓线仍要连续画出。' },
+  { c:6, sec:'§35', q:'对于对称的重合断面图，标注时可以（ ）',
+    o:['必须注名称和箭头','省略名称和箭头','只注箭头','只注名称'], a:1,
+    e:'不对称的断面要注名称和箭头，对称的重合断面可省略名称和箭头。' },
+  { c:6, sec:'§34', q:'断面图与剖视图的根本区别是（ ）',
+    o:['断面图只画切口本身的形状，不画切口后面的可见轮廓','断面图必须画在视图内','断面图用细实线','断面图只能表达孔'], a:0,
+    e:'断面图只画切口本身形状；剖视图除切口外，还要画切口后面的可见轮廓。' },
+
+  /* ---------- 07 电气控制图 ---------- */
+  { c:7, sec:'§36', q:'FR 在机床电气原理图中表示（ ）',
+    o:['熔断器','热继电器，作电机过载保护','交流接触器','电源开关'], a:1,
+    e:'FR 热继电器做过载保护，过载断开后可以复位；FU 熔断器才是短路保护、一次性。' },
+  { c:7, sec:'§36', q:'FU 熔断器的主要作用和特点是（ ）',
+    o:['过载保护，可复位','短路保护，烧断即报废','控制电机正反转','指示电源'], a:1,
+    e:'FU 是熔断器（保险丝），做短路保护，烧断就报废，是一次性的。' },
+  { c:7, sec:'§36', q:'交流接触器 KM 由哪几部分组成？',
+    o:['线圈、主触点、辅助触点','线圈、熔体、按钮','刀开关、熔断器、指示灯','热元件、触点、弹簧'], a:0,
+    e:'KM 由线圈、主触点、辅助触点组成，用小电流控制大电流。' },
+  { c:7, sec:'§36', q:'Q1 三刀开关在图中控制（ ）',
+    o:['主轴电机 M1','冷却泵回路','照明回路','电源指示'], a:1,
+    e:'Q1 是三刀开关，控制冷却泵回路；QS 是总电源开关。' },
+  { c:7, sec:'§37', q:'KM 的主触点与辅助触点的分工是（ ）',
+    o:['主触点在控制回路负责逻辑，辅助触点通断大电流','主触点在主电路通断大电流，辅助触点在控制回路负责自锁、互锁','两者完全一样','主触点只用于照明'], a:1,
+    e:'主触点在主电路里通断电机的大电流；辅助触点在控制回路里负责逻辑（自锁、互锁）。KM 吸合时两者同时动作。' },
+  { c:7, sec:'§37', q:'按下 SB2 启动 M1，控制回路中电流经过（ ）',
+    o:['SB2 → FR 常闭触点 → KM 线圈','SB2 → KM 主触点 → M1','SB2 → FU3 → HL','SB2 → Q1 → 冷却泵'], a:0,
+    e:'QS 闭合后，按 SB2，电流经 FR 常闭触点、KM 线圈回到零线，KM 吸合，主触点闭合，M1 启动。' },
+  { c:7, sec:'§38', q:'松开 SB2 后 M1 仍能运行，靠的是（ ）',
+    o:['热继电器复位','KM 辅助常开触点并联在 SB2 两端形成自锁','熔断器延时','主触点卡住'], a:1,
+    e:'自锁＝用接触器自己的常开辅助触点把启动按钮短接，松开 SB2 后电流改从辅助触点流过。' },
+  { c:7, sec:'§38', q:'要使电机停止运行，必须（ ）',
+    o:['短接启动按钮','断开串联在回路里的常闭触点（SB1 或 FR）','并联一个触点','断开照明回路'], a:1,
+    e:'并联在按钮上的东西只能“保持”，不能“停止”；停机必须断开串联的常闭触点。' },
+  { c:7, sec:'§41', q:'M1 正常运行、Q2 闭合、EL 点亮时，仅 FU3 熔断，结果是（ ）',
+    o:['HL 熄灭、EL 熄灭、M1 正常运行','HL 熄灭、EL 正常、M1 停止','HL 正常、EL 熄灭、M1 停止','三者都停止'], a:0,
+    e:'FU3 只管照明支路，HL 与 EL 并联在该支路，因此都熄灭；M1 由 FU1、KM 主触点、FR 供电，与 FU3 无关，照常运行。' }
+];
+
+/* ======================= 工具 ======================= */
+const LETTERS = ['A','B','C','D'];
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function chapterOf(n){ return CHAPTERS.find(c => c.n === n); }
+function chapterCount(n){ return QUESTIONS.filter(q => q.c === n).length; }
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return m + ':' + s;
+}
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i = a.length-1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ======================= 状态 ======================= */
+const app = {
+  mode: 'practice',
+  chosen: new Set(CHAPTERS.map(c => c.n)),
+  shuffle: true,
+  pool: [],
+  answers: [],
+  idx: 0,
+  startedAt: 0,
+  elapsed: 0,
+  timer: null,
+  fullRun: false,
+  finished: false
+};
+
+/* ======================= 开始页 ======================= */
+function renderChips(){
+  const wrap = $('#chapterChips');
+  wrap.innerHTML = CHAPTERS.map(c => `
+    <button type="button" class="chip" aria-pressed="${app.chosen.has(c.n)}" data-n="${c.n}">
+      <span class="num">${String(c.n).padStart(2,'0')}</span>
+      <span class="name">${c.name}</span>
+      <span class="count">${chapterCount(c.n)}</span>
+    </button>
+  `).join('');
+  $$('.chip', wrap).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = Number(btn.dataset.n);
+      if(app.chosen.has(n)) app.chosen.delete(n);
+      else app.chosen.add(n);
+      btn.setAttribute('aria-pressed', String(app.chosen.has(n)));
+      updateStartBtn();
+    });
+  });
+}
+
+function selectedCount(){
+  return QUESTIONS.filter(q => app.chosen.has(q.c)).length;
+}
+
+function updateStartBtn(){
+  const n = selectedCount();
+  const btn = $('#startBtn');
+  btn.disabled = n === 0;
+  btn.textContent = n === 0 ? '请先选择板块' : `开始答题 · ${n} 题`;
+  $('#startMeta').textContent = n === 0
+    ? '至少选择一个板块'
+    : `已选 ${app.chosen.size} 个板块 · 共 ${n} 题`;
+}
+
+function loadBest(){
+  try{ return JSON.parse(localStorage.getItem('mech-quiz-best') || '{}'); }
+  catch(e){ return {}; }
+}
+function saveBest(best){
+  try{ localStorage.setItem('mech-quiz-best', JSON.stringify(best)); }catch(e){}
+}
+function renderBest(){
+  const best = loadBest();
+  const parts = [];
+  if(typeof best.practice === 'number') parts.push('练习 ' + best.practice + '%');
+  if(typeof best.exam === 'number') parts.push('考试 ' + best.exam + '%');
+  const el = $('#bestLine');
+  el.textContent = parts.length ? '个人最佳 · ' + parts.join(' · ') : '';
+  el.hidden = parts.length === 0;
+}
+
+/* ======================= 答题流程 ======================= */
+function show(name){
+  ['start','quiz','result'].forEach(k => {
+    $('#screen-' + k).hidden = (k !== name);
+  });
+  window.scrollTo(0, 0);
+}
+
+function prepareQuestion(q){
+  // 每轮打乱选项顺序，避免正确答案位置形成规律
+  const order = shuffleArray(q.o.map((_, i) => i));
+  return { ...q, o: order.map(i => q.o[i]), a: order.indexOf(q.a) };
+}
+
+function buildPool(){
+  let pool = QUESTIONS.filter(q => app.chosen.has(q.c));
+  if(app.shuffle) pool = shuffleArray(pool);
+  return pool.map(prepareQuestion);
+}
+
+function startQuiz(mode, poolOverride){
+  app.mode = mode;
+  app.pool = poolOverride || buildPool();
+  if(!app.pool.length) return;
+  app.answers = new Array(app.pool.length).fill(null);
+  app.idx = 0;
+  app.startedAt = Date.now();
+  app.elapsed = 0;
+  app.finished = false;
+  app.fullRun = !poolOverride && app.pool.length === QUESTIONS.length;
+
+  $('#modeBadge').textContent = mode === 'practice' ? '练习模式' : '考试模式';
+  $('#submitBtn').hidden = mode !== 'exam';
+  $('#liveScore').hidden = mode !== 'practice';
+  $('#timer').textContent = '00:00';
+
+  if(app.timer) clearInterval(app.timer);
+  app.timer = setInterval(tick, 500);
+
+  show('quiz');
+  renderQuestion(true);
+  updateLive();
+  tick();
+}
+
+function tick(){
+  if(!app.startedAt) return;
+  app.elapsed = (Date.now() - app.startedAt) / 1000;
+  const t = $('#timer');
+  if(t) t.textContent = fmtTime(app.elapsed);
+}
+
+function renderQuestion(animate){
+  const q = app.pool[app.idx];
+  const picked = app.answers[app.idx];
+  const practice = app.mode === 'practice';
+  const revealed = practice && picked !== null;
+  const card = $('#qcard');
+
+  const optsHTML = q.o.map((text, i) => {
+    let cls = 'option';
+    let mark = '';
+    if(revealed){
+      if(i === q.a){ cls += ' correct'; mark = '<span class="mark">✓</span>'; }
+      else if(i === picked){ cls += ' wrong'; mark = '<span class="mark">✕</span>'; }
+      else { cls += ' dim'; }
+    } else if(i === picked){
+      cls += ' selected';
+    }
+    return `<button type="button" class="${cls}" data-i="${i}" ${revealed ? 'disabled' : ''}>
+      <span class="badge">${LETTERS[i]}</span>
+      <span class="opt-text">${text}</span>
+      ${mark}
+    </button>`;
+  }).join('');
+
+  let feedback = '';
+  if(revealed){
+    const good = picked === q.a;
+    feedback = `<div class="feedback ${good ? 'good' : 'bad'}" role="status">
+      <div class="feedback-title">${good ? '✓ 回答正确' : '✕ 回答错误'}
+        <span class="ref">正确答案 ${LETTERS[q.a]}</span>
+      </div>
+      <p>${q.e}</p>
+    </div>`;
+  }
+
+  card.className = 'qcard' + (animate ? ' enter' : '');
+  card.innerHTML = `
+    <div class="q-tags">
+      <span class="sec-tag">${q.sec}</span>
+      <span class="ch-tag">${chapterOf(q.c).name}</span>
+    </div>
+    <h2 class="qtext">${q.q}</h2>
+    <div class="options">${optsHTML}</div>
+    ${feedback}
+  `;
+
+  $$('.option', card).forEach(btn => {
+    btn.addEventListener('click', () => choose(Number(btn.dataset.i)));
+  });
+
+  $('#counter').innerHTML = `<b>${String(app.idx + 1).padStart(2,'0')}</b> / ${app.pool.length}`;
+  $('#progressFill').style.width = (((app.idx + 1) / app.pool.length) * 100).toFixed(1) + '%';
+
+  $('#prevBtn').disabled = app.idx === 0;
+  const last = app.idx === app.pool.length - 1;
+  $('#nextBtn').textContent = last
+    ? (app.mode === 'exam' ? '交卷' : '查看结果')
+    : '下一题';
+  $('#navHint').textContent = practice
+    ? (revealed ? '解析已展开 · ← → 可回看' : '选择后立即判分并显示解析')
+    : '可随时改选，交卷后统一评分';
+}
+
+function choose(i){
+  if(app.finished) return;
+  if(app.mode === 'practice' && app.answers[app.idx] !== null) return;
+  app.answers[app.idx] = i;
+  renderQuestion(false);
+  updateLive();
+  if(app.mode === 'practice'){
+    const fb = $('.feedback');
+    if(fb && window.innerWidth < 760) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+}
+
+function updateLive(){
+  const el = $('#liveScore');
+  if(app.mode !== 'practice'){ el.hidden = true; return; }
+  let ok = 0, done = 0;
+  app.answers.forEach((a, i) => {
+    if(a !== null){ done++; if(a === app.pool[i].a) ok++; }
+  });
+  el.hidden = false;
+  el.innerHTML = `<span class="ok">✓ ${ok}</span><span class="no">✕ ${done - ok}</span>`;
+}
+
+function nextQuestion(){
+  if(app.idx < app.pool.length - 1){
+    app.idx++;
+    renderQuestion(true);
+  } else {
+    finish();
+  }
+}
+
+function prevQuestion(){
+  if(app.idx > 0){
+    app.idx--;
+    renderQuestion(true);
+  }
+}
+
+function finish(){
+  if(app.finished) return;
+  app.finished = true;
+  if(app.timer){ clearInterval(app.timer); app.timer = null; }
+  tick();
+  const st = computeStats();
+  if(app.fullRun){
+    const best = loadBest();
+    if(typeof best[app.mode] !== 'number' || st.pct > best[app.mode]){
+      best[app.mode] = st.pct;
+      saveBest(best);
+    }
+  }
+  renderResult();
+  show('result');
+}
+
+function computeStats(){
+  let correct = 0, wrong = 0, blank = 0;
+  app.pool.forEach((q, i) => {
+    const a = app.answers[i];
+    if(a === null) blank++;
+    else if(a === q.a) correct++;
+    else wrong++;
+  });
+  const total = app.pool.length;
+  return { correct, wrong, blank, total, pct: Math.round(correct / total * 100) };
+}
+
+/* ======================= 结果页 ======================= */
+function gradeOf(pct){
+  if(pct >= 90) return { t:'优秀 · 可以上场了', d:'讲义里的关键数字和易错点都拿下了，保持手感。', c:'#0f7a55' };
+  if(pct >= 75) return { t:'良好 · 再补几道错题', d:'整体掌握不错，把下面的错题解析过一遍就能更稳。', c:'#0a7bbd' };
+  if(pct >= 60) return { t:'及格 · 易错点还要过一遍', d:'基础概念已具备，重点复习错题对应的讲义小节。', c:'#b7791f' };
+  return { t:'继续巩固 · 建议回看讲义', d:'先从错题定位到对应小节，把概念和作图步骤再顺一遍。', c:'#bf3b2f' };
+}
+
+function renderResult(){
+  const st = computeStats();
+  const g = gradeOf(st.pct);
+  const modeName = app.mode === 'practice' ? '练习模式' : '考试模式';
+
+  const chRows = CHAPTERS.map(c => {
+    const items = app.pool.map((q, i) => ({ q, i })).filter(o => o.q.c === c.n);
+    if(!items.length) return '';
+    const total = items.length;
+    const ok = items.filter(o => app.answers[o.i] === o.q.a).length;
+    const pct = Math.round(ok / total * 100);
+    const cls = pct >= 80 ? 'high' : pct >= 60 ? 'mid' : 'low';
+    return `<div class="brow">
+      <span class="bname"><i class="bdot ${cls}"></i>${c.name}</span>
+      <span class="btrack"><i class="bfill ${cls}" style="width:${pct}%"></i></span>
+      <span class="bnum">${ok} / ${total}</span>
+    </div>`;
+  }).join('');
+
+  const wrongItems = app.pool.map((q, i) => ({ q, i })).filter(o => app.answers[o.i] !== o.q.a);
+
+  const reviewHTML = wrongItems.length ? wrongItems.map(o => {
+    const a = app.answers[o.i];
+    const blank = a === null;
+    return `<article class="rcard">
+      <div class="rcard-head">
+        <span class="tag ${blank ? 'tag-blank' : 'tag-wrong'}">${blank ? '未作答' : '答错'}</span>
+        <span class="sec-tag">${o.q.sec}</span>
+        <span class="ch-tag">${chapterOf(o.q.c).name}</span>
+      </div>
+      <p class="q">${o.q.q}</p>
+      <div class="answer-row">
+        <div class="line"><span class="lbl">你的选择</span><span class="${blank ? 'none' : 'bad-ans'}">${blank ? '—' : LETTERS[a] + '. ' + o.q.o[a]}</span></div>
+        <div class="line"><span class="lbl">正确答案</span><span class="good-ans">${LETTERS[o.q.a]}. ${o.q.o[o.q.a]}</span></div>
+      </div>
+      <p class="exp">${o.q.e}</p>
+    </article>`;
+  }).join('') : `<div class="perfect"><strong>全部答对</strong><span>这套题没有需要回顾的错题。</span></div>`;
+
+  $('#result').innerHTML = `
+    <section class="result-hero">
+      <div class="ring" id="ring" style="--ring:${g.c}">
+        <div class="ring-inner">
+          <strong id="scoreNum">0</strong>
+          <span>得分 / 100</span>
+        </div>
+      </div>
+      <div class="score-copy">
+        <p class="eyebrow">本次成绩 · ${modeName} · ${st.total} 题</p>
+        <h1>${g.t}</h1>
+        <p class="lead">${g.d}</p>
+        <div class="score-chips">
+          <span class="sc ok"><b>${st.correct}</b>正确</span>
+          <span class="sc no"><b>${st.wrong}</b>错误</span>
+          <span class="sc blank"><b>${st.blank}</b>未作答</span>
+          <span class="sc"><b>${fmtTime(app.elapsed)}</b>用时</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>板块表现</h2>
+        <span class="muted-small">正确 / 总题数</span>
+      </div>
+      <div class="breakdown">${chRows}</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>错题解析</h2>
+        <span class="muted-small">${wrongItems.length} 题</span>
+      </div>
+      <div class="review">${reviewHTML}</div>
+    </div>
+
+    <div class="result-actions">
+      ${wrongItems.length ? `<button type="button" class="btn btn-primary" id="retryWrong">重做错题 · ${wrongItems.length} 题</button>` : ''}
+      <button type="button" class="btn btn-ghost" id="restart">整套重做</button>
+      <button type="button" class="btn btn-ghost" id="home">返回首页</button>
+    </div>
+    ${app.fullRun ? '<p class="result-note">全题库作答，本次成绩已计入个人最佳。</p>' : ''}
+  `;
+
+  // 分数环动画
+  const ring = $('#ring');
+  const scoreNum = $('#scoreNum');
+  const target = st.pct;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setRing = v => {
+    ring.style.setProperty('--pct', v.toFixed(2));
+    scoreNum.textContent = Math.round(v);
+  };
+  if(reduce){
+    setRing(target);
+  } else {
+    const start = performance.now();
+    const dur = 750;
+    const step = t => {
+      const p = Math.min(1, (t - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      setRing(target * e);
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // 按钮
+  const retry = $('#retryWrong');
+  if(retry){
+    retry.addEventListener('click', () => {
+      const wrongQs = wrongItems.map(o => o.q);
+      if(wrongQs.length) startQuiz(app.mode, wrongQs);
+    });
+  }
+  $('#restart').addEventListener('click', () => startQuiz(app.mode));
+  $('#home').addEventListener('click', goHome);
+}
+
+function goHome(){
+  if(app.timer){ clearInterval(app.timer); app.timer = null; }
+  app.startedAt = 0;
+  app.elapsed = 0;
+  show('start');
+  renderBest();
+  updateStartBtn();
+}
+
+/* ======================= 事件绑定 ======================= */
+function bindEvents(){
+  // 模式选择
+  $('#modes').addEventListener('click', e => {
+    const card = e.target.closest('.mode-card');
+    if(!card) return;
+    app.mode = card.dataset.mode;
+    $$('.mode-card').forEach(c => c.classList.toggle('is-active', c === card));
+  });
+
+  $('#shuffleToggle').addEventListener('change', e => {
+    app.shuffle = e.target.checked;
+  });
+
+  $('#selectAll').addEventListener('click', () => {
+    CHAPTERS.forEach(c => app.chosen.add(c.n));
+    $$('.chip').forEach(b => b.setAttribute('aria-pressed','true'));
+    updateStartBtn();
+  });
+
+  $('#clearAll').addEventListener('click', () => {
+    app.chosen.clear();
+    $$('.chip').forEach(b => b.setAttribute('aria-pressed','false'));
+    updateStartBtn();
+  });
+
+  $('#startBtn').addEventListener('click', () => startQuiz(app.mode));
+
+  $('#prevBtn').addEventListener('click', prevQuestion);
+  $('#nextBtn').addEventListener('click', nextQuestion);
+  $('#submitBtn').addEventListener('click', finish);
+
+  $('#quitBtn').addEventListener('click', () => {
+    if(confirm('退出后本次作答不会保留，确定退出吗？')) goHome();
+  });
+
+  // 键盘
+  document.addEventListener('keydown', e => {
+    if($('#screen-quiz').hidden) return;
+    const k = e.key;
+    if(/^[1-4]$/.test(k)){ e.preventDefault(); choose(Number(k) - 1); return; }
+    if(/^[a-dA-D]$/.test(k)){ e.preventDefault(); choose(k.toLowerCase().charCodeAt(0) - 97); return; }
+    const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+    if(k === 'Enter' && !onButton){ e.preventDefault(); nextQuestion(); }
+    if(k === 'ArrowRight'){ e.preventDefault(); nextQuestion(); }
+    if(k === 'ArrowLeft'){ e.preventDefault(); prevQuestion(); }
+  });
+}
+
+/* ======================= 启动 ======================= */
+function init(){
+  $('#statQ').textContent = QUESTIONS.length;
+  $('#topMeta').textContent = `讲义 41 节 · 题库 ${QUESTIONS.length} 题`;
+  renderChips();
+  bindEvents();
+  updateStartBtn();
+  renderBest();
+  $('#shuffleToggle').checked = app.shuffle;
+}
+init();
+</script>
+</body>
+</html>
